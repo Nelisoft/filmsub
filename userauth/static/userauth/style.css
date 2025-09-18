@@ -1,0 +1,78 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .register-box {
+      background-color: #1e1e1e;
+      padding: 2.5rem;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+      .login-box {
+      background-color: #1e1e1e;
+
+      padding: 2.5rem;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+
+    .form-control {
+      background-color: #2a2a2a;
+      border: none;
+      color: #fff;
+    }
+
+    .form-control:focus {
+      background-color: #333;
+      color: #fff;
+      border-color: #0d6efd;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background-color: #0d6efd;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #0b5ed7;
+    }
+
+    .form-check-label {
+      color: #ccc;
+    }
+
+    .small-text {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    @media (max-width: 576px) {
+      .register-box {
+        padding: 2rem 1.5rem;
+      }
+        .login-box {
+        padding: 2rem 1.5rem;
+        }
+    }
+
+
+
+ 

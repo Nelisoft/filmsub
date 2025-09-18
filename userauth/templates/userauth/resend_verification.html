@@ -1,0 +1,33 @@
+{% extends "userauth/base.html" %}
+{% block title %}Login{% endblock title %}
+{% block content %}
+  <div class="login-box">
+      {% if messages %}
+    {% for message in messages %}
+        {% if messages.tags == 'error' %}
+           <center><h4 style="color: firebrick;">{{message}}</h4></center>
+	        {% else %}
+	            <center><h4 style="color: dodgerblue;">{{message}}</h4></center>
+	        {% endif %}
+	    {% endfor %}
+	{% endif %}
+    <h3 class="text-center mb-4">Resend Verification</h3>
+    <form method="POST" >
+       {% csrf_token %}
+      <div class="mb-3">
+        <label for="username" class="form-label">Enter address</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter Your email" name="email"  required />
+      </div>
+
+  
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">Resend</button>
+      </div>
+
+       <div class="text-center mt-3 small-text">
+          <i>Don't Have account?</i>
+        <a href="{% url "register" %}" class="text-decoration-none text-light">Register</a>
+      </div>
+    </form>
+  </div>
+{% endblock content %}

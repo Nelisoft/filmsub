@@ -1,0 +1,88 @@
+{% extends "userauth/base.html" %}
+{% block title %}Register{% endblock title %}
+{% block content %}
+<div class="register-box">
+  {% if messages %}
+  {% for message in messages %}
+  {% if messages.tags == 'error' %}
+  <center>
+    <h4 style="color: firebrick;">{{message}}</h4>uu
+  </center>
+  {% else %}
+  <center>
+    <h4 style="color: dodgerblue;">{{message}}</h4>
+  </center>
+  {% endif %}
+  {% endfor %}
+  {% endif %}
+
+  <h3 class="text-center mb-4">Create Account</h3>
+  <form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label for="first_name" class="form-label">First Name</label>
+      <input type="text" class="form-control" id="first_name" placeholder="Enter Your First  name" name="first_name"
+        required />
+    </div>
+    <div class="mb-3">
+      <label for="last_name" class="form-label">Last Name</label>
+      <input type="text" class="form-control" id="fullname" placeholder="Enter your Last name" name="last_name"
+        required />
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email Address</label>
+      <input type="email" class="form-control" id="email" placeholder="Enter email" name="email" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" class="form-control" id="username" placeholder="Choose a username" name="username" required />
+    </div>
+
+    <div class="form-group mb-3">
+      <label><strong>Country</strong></label>
+      <select name="country" class="form-control" required>
+        <option value="">Select your country</option>
+        {% for code, name in countries %}
+        <option value="{{ code }}">{{ name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group mb-3">
+      <label><strong>Phone</strong></label>
+      <input type="text" class="form-control" placeholder="Phone Number" name="phone" required>
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="password" placeholder="Create a password" name="password1"
+        required />
+    </div>
+
+    <div class="mb-3">
+      <label for="confirm-password" class="form-label">Confirm Password</label>
+      <input type="password" class="form-control" id="confirm-password" placeholder="Repeat password" name="password2"
+        required />
+    </div>
+
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" id="terms" required />
+      <label class="form-check-label" for="terms">I agree to the <a href="#"
+          class="text-decoration-none text-light">terms and conditions</a></label>
+    </div>
+
+    <div class="d-grid">
+      <button type="submit" class="btn btn-primary">Register</button>
+    </div>
+
+    <div class="text-center mt-3 small-text">
+    
+          <i>Already Have an account?</i>
+        <a href="{% url "login" %}" class="text-decoration-none text-light">Login</a>
+      
+    </div>
+  </form>
+</div>
+
+{% endblock content %}
